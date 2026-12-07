@@ -1,0 +1,388 @@
+!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5f0">
+<title>Our Little Moments — The Family Album</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+color-scheme: light;
+--paper: #f7f5f0;
+--white: #fffefa;
+--ink: #292b27;
+--muted: #85867e;
+--line: #e9e6de;
+--green: #687b62;
+--green-dark: #4e604a;
+--peach: #f3e5d8;
+--shadow: 0 18px 48px rgba(50, 47, 38, .12);
+font-family: "DM Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+button, input { font: inherit; }
+button { color: inherit; }
+.app { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh; max-width: 1680px; margin: auto; }
+.sidebar { display: flex; flex-direction: column; padding: 34px 22px 24px; border-right: 1px solid var(--line); background: rgba(255, 254, 250, .55); }
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 10px; }
+.brand-mark { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 13px; background: var(--green); color: #fff; font-size: 19px; }
+.brand-name { font-family: "Playfair Display", serif; font-size: 17px; font-weight: 600; letter-spacing: -.3px; }
+.brand-sub { margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: 1.15px; text-transform: uppercase; }
+.side-label { margin: 45px 10px 13px; color: #a1a198; font-size: 10px; font-weight: 700; letter-spacing: 1.45px; text-transform: uppercase; }
+.nav { display: grid; gap: 5px; }
+.nav button, .album-link { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border: 0; border-radius: 10px; background: transparent; color: #777a72; text-align: left; cursor: pointer; transition: .2s ease; }
+.nav button:hover, .album-link:hover { background: #eeeee7; color: var(--ink); }
+.nav button.active { background: #e9ede5; color: var(--green-dark); font-weight: 600; }
+.nav-icon { display: inline-grid; place-items: center; width: 19px; font-size: 17px; }
+.nav-count { margin-left: auto; color: #a0a097; font-size: 11px; }
+.album-link { padding: 9px 10px; font-size: 13px; }
+.album-dot { width: 9px; height: 9px; border-radius: 50%; background: #d7a982; }
+.album-link:nth-child(2) .album-dot { background: #8ba1b1; }
+.album-link:nth-child(3) .album-dot { background: #b48d91; }
+.album-link:nth-child(4) .album-dot { background: #8a9b79; }
+.sidebar-spacer { flex: 1; min-height: 35px; }
+.invite-card { padding: 17px; border: 1px solid #e8e4da; border-radius: 14px; background: #f2f0e9; }
+.invite-card strong { display: block; margin-bottom: 5px; font-family: "Playfair Display", serif; font-size: 15px; }
+.invite-card p { margin: 0 0 13px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.invite-button { width: 100%; padding: 9px; border: 1px solid #dcd9cf; border-radius: 8px; background: var(--white); font-size: 11px; font-weight: 600; cursor: pointer; }
+.profile { display: flex; align-items: center; gap: 10px; margin: 20px 4px 0; padding: 13px 5px 0; border-top: 1px solid var(--line); }
+.avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #e4d7c6; font-size: 16px; }
+.profile-name { font-size: 12px; font-weight: 600; }
+.profile-role { margin-top: 2px; color: var(--muted); font-size: 10px; }
+.main { min-width: 0; padding: 0 54px 60px; }
+.topbar { display: flex; justify-content: flex-end; align-items: center; gap: 16px; height: 82px; border-bottom: 1px solid var(--line); }
+.top-note { color: var(--muted); font-size: 11px; }
+.top-note span { color: var(--green-dark); font-weight: 600; }
+.top-divider { height: 22px; border-left: 1px solid var(--line); }
+.top-avatar { display: grid; place-items: center; width: 33px; height: 33px; border: 2px solid white; border-radius: 50%; background: #d8c0ab; font-size: 15px; box-shadow: 0 0 0 1px #e6e1d7; }
+.content { width: min(1050px, 100%); margin: 0 auto; }
+.welcome { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding: 40px 0 26px; }
+.eyebrow { margin-bottom: 10px; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
+h1 { margin: 0; font-family: "Playfair Display", serif; font-size: clamp(31px, 4vw, 43px); font-weight: 500; letter-spacing: -1.2px; line-height: 1.15; }
+.welcome p { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+.primary-button { display: flex; align-items: center; gap: 9px; padding: 12px 17px; border: 0; border-radius: 9px; background: var(--green); color: white; font-size: 12px; font-weight: 600; box-shadow: 0 5px 12px #687b6230; cursor: pointer; transition: .2s ease; white-space: nowrap; }
+.primary-button:hover { background: var(--green-dark); transform: translateY(-1px); }
+.memories-card { display: grid; grid-template-columns: 1.16fr .84fr; min-height: 225px; overflow: hidden; border-radius: 16px; background: #eae8df; }
+.memory-copy { display: flex; flex-direction: column; justify-content: center; padding: 28px 34px; }
+.memory-copy .eyebrow { margin-bottom: 8px; font-size: 9px; }
+.memory-copy h2 { max-width: 350px; margin: 0; font-family: "Playfair Display", serif; font-size: 27px; font-weight: 500; line-height: 1.25; }
+.memory-copy p { margin: 9px 0 17px; color: #777970; font-size: 11px; }
+.text-link { align-self: flex-start; padding: 0; border: 0; border-bottom: 1px solid #89917e; background: transparent; color: var(--green-dark); font-size: 11px; font-weight: 600; cursor: pointer; }
+.memory-photo { min-height: 225px; background: linear-gradient(90deg, #eae8df 0%, transparent 20%), url("https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1100&q=85") center 48% / cover; }
+.photo-section { padding-top: 36px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 16px; }
+.section-heading h2 { margin: 0; font-family: "Playfair Display", serif; font-size: 22px; font-weight: 500; }
+.section-tools { display: flex; align-items: center; gap: 10px; }
+.search-wrap { position: relative; }
+.search-icon { position: absolute; top: 50%; left: 11px; color: #96978f; font-size: 14px; transform: translateY(-52%); pointer-events: none; }
+.search { width: 175px; padding: 9px 12px 9px 32px; border: 1px solid #e5e2d9; border-radius: 8px; outline: none; background: var(--white); color: var(--ink); font-size: 11px; }
+.search:focus { border-color: #aeb9a6; box-shadow: 0 0 0 3px #687b6214; }
+.view-button { width: 34px; height: 34px; border: 1px solid #e5e2d9; border-radius: 8px; background: var(--white); font-size: 15px; cursor: pointer; }
+.filter-row { display: flex; gap: 8px; margin-bottom: 19px; overflow-x: auto; scrollbar-width: none; }
+.filter-row::-webkit-scrollbar { display: none; }
+.filter { padding: 8px 13px; border: 1px solid transparent; border-radius: 30px; background: transparent; color: #81837a; font-size: 10px; cursor: pointer; white-space: nowrap; }
+.filter:hover { background: #efede6; }
+.filter.active { border-color: #e2e4dc; background: #e9ede5; color: var(--green-dark); font-weight: 600; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 21px 19px; }
+.photo-card { min-width: 0; cursor: pointer; }
+.photo-image { position: relative; overflow: hidden; aspect-ratio: 1.28 / 1; border-radius: 11px; background: #e8e5dc; }
+.photo-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.photo-card:hover .photo-image img { transform: scale(1.045); }
+.photo-overlay { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; padding: 25px 11px 10px; background: linear-gradient(transparent, #1119); color: white; opacity: 0; transition: opacity .2s; }
+.photo-card:hover .photo-overlay, .photo-card:focus-within .photo-overlay { opacity: 1; }
+.photo-overlay span { font-size: 10px; }
+.heart { border: 0; background: transparent; color: white; font-size: 18px; cursor: pointer; }
+.photo-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 2px 0; }
+.photo-title { overflow: hidden; font-size: 11px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.photo-date { flex: none; color: #999a92; font-size: 9px; }
+.empty-state { grid-column: 1 / -1; padding: 45px 15px; color: var(--muted); text-align: center; font-size: 13px; }
+.photo-grid.list { grid-template-columns: 1fr; gap: 8px; }
+.photo-grid.list .photo-card { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 14px; padding: 8px; border: 1px solid var(--line); border-radius: 11px; background: var(--white); }
+.photo-grid.list .photo-image { aspect-ratio: 1.3 / 1; }
+.photo-grid.list .photo-meta { display: block; padding: 0; }
+.photo-grid.list .photo-date { display: block; margin-top: 5px; }
+.modal { position: fixed; z-index: 5; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; background: #1d211dcc; }
+.modal.open { display: flex; }
+.modal-content { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(210px, .7fr); width: min(900px, 100%); max-height: 90vh; overflow: hidden; border-radius: 14px; background: var(--white); box-shadow: var(--shadow); }
+.modal-image { display: grid; place-items: center; min-height: 350px; background: #23251f; }
+.modal-image img { max-width: 100%; max-height: 82vh; object-fit: contain; }
+.modal-info { display: flex; flex-direction: column; justify-content: center; padding: 28px; }
+.modal-info h2 { margin: 8px 0; font-family: "Playfair Display", serif; font-size: 25px; font-weight: 500; }
+.modal-info p { color: var(--muted); font-size: 11px; line-height: 1.6; }
+.close-modal { position: absolute; z-index: 1; top: 12px; right: 12px; display: grid; place-items: center; width: 33px; height: 33px; border: 0; border-radius: 50%; background: #ffffffdc; font-size: 19px; cursor: pointer; }
+.toast { position: fixed; z-index: 8; right: 22px; bottom: 22px; padding: 12px 16px; border-radius: 9px; background: #30362d; color: white; font-size: 12px; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(8px); transition: .22s; }
+.toast.show { opacity: 1; transform: translateY(0); }
+#fileInput { display: none; }
+
+@media (max-width: 900px) {
+.app { grid-template-columns: 205px minmax(0, 1fr); }
+.sidebar { padding-right: 15px; padding-left: 15px; }
+.main { padding-right: 30px; padding-left: 30px; }
+.photo-grid { gap: 16px 13px; }
+}
+@media (max-width: 660px) {
+.app { display: block; }
+.sidebar { display: none; }
+.main { padding: 0 18px 45px; }
+.topbar { height: 61px; }
+.welcome { align-items: flex-start; padding: 31px 0 22px; }
+.welcome p { max-width: 240px; line-height: 1.5; }
+.primary-button { gap: 6px; padding: 11px 12px; font-size: 10px; }
+.memories-card { grid-template-columns: 1fr .75fr; min-height: 185px; }
+.memory-copy { padding: 20px; }
+.memory-copy h2 { font-size: 21px; }
+.memory-copy p { line-height: 1.4; }
+.memory-photo { min-height: 185px; background-position: 55% center; }
+.photo-section { padding-top: 29px; }
+.section-heading h2 { font-size: 20px; }
+.search { width: 135px; }
+.photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+.photo-image { aspect-ratio: 1.12 / 1; }
+.modal-content { display: block; max-height: 90vh; overflow-y: auto; }
+.modal-image { min-height: 0; height: min(60vh, 500px); }
+.modal-info { padding: 19px 22px; }
+}
+@media (max-width: 390px) {
+.top-note { font-size: 10px; }
+.welcome { display: block; }
+.welcome .primary-button { margin-top: 18px; }
+.photo-date { display: none; }
+.search { width: 118px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand">
+<div class="brand-mark" aria-hidden="true">⌂</div>
+<div><div class="brand-name">Our Little Moments</div><div class="brand-sub">The family album</div></div>
+</div>
+<div class="side-label">Your space</div>
+<nav class="nav" aria-label="Main navigation">
+<button class="active" data-page="all"><span class="nav-icon">▦</span> All memories <span class="nav-count" id="totalCount">12</span></button>
+<button data-page="favorites"><span class="nav-icon">♡</span> Favorites</button>
+<button data-page="recent"><span class="nav-icon">◷</span> Recently added</button>
+</nav>
+<div class="side-label">Albums <span style="float:right;letter-spacing:0;font-size:15px">+</span></div>
+<div class="albums">
+<button class="album-link" data-filter="Adventures"><span class="album-dot"></span>Little adventures</button>
+<button class="album-link" data-filter="Together"><span class="album-dot"></span>Just us</button>
+<button class="album-link" data-filter="Celebrations"><span class="album-dot"></span>Celebrations</button>
+<button class="album-link" data-filter="Everyday"><span class="album-dot"></span>Everyday magic</button>
+</div>
+<div class="sidebar-spacer"></div>
+<div class="invite-card">
+<strong>Family is better together</strong>
+<p>Invite your favorite people to share in the memories.</p>
+<button class="invite-button" id="inviteButton">Invite family <span aria-hidden="true">↗</span></button>
+</div>
+<div class="profile">
+<div class="avatar" aria-hidden="true">👩🏻</div>
+<div><div class="profile-name">The Parkers</div><div class="profile-role">Family owner</div></div>
+</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div class="top-note"><span>12</span> little moments, all in one place</div>
+<div class="top-divider"></div>
+<div class="top-avatar" aria-label="Family profile">👩🏻</div>
+</header>
+<div class="content">
+<section class="welcome">
+<div>
+<div class="eyebrow">Saturday, October 12, 2024</div>
+<h1>Every picture tells<br>our story.</h1>
+<p>A little corner of the world, filled with our favorite people.</p>
+</div>
+<button class="primary-button" id="uploadButton"><span aria-hidden="true">＋</span> Add photos</button>
+<input id="fileInput" type="file" accept="image/*" multiple>
+</section>
+
+<section class="memories-card" aria-label="Featured memory">
+<div class="memory-copy">
+<div class="eyebrow">A memory to keep close</div>
+<h2>Home is wherever we're together.</h2>
+<p>That sunny Sunday at the park · May 18, 2024</p>
+<button class="text-link" id="featuredButton">Take a look back <span aria-hidden="true">→</span></button>
+</div>
+<div class="memory-photo" role="img" aria-label="A family enjoying a sunny day together"></div>
+</section>
+
+<section class="photo-section">
+<div class="section-heading">
+<h2 id="gridTitle">All our moments <span style="color:#aaa99f;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:400">· <span id="visibleCount">12</span></span></h2>
+<div class="section-tools">
+<label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input class="search" id="searchInput" type="search" placeholder="Find a memory..." aria-label="Search photos"></label>
+<button class="view-button" id="viewButton" aria-label="Switch to list view" title="Switch view">☷</button>
+</div>
+</div>
+<div class="filter-row" role="group" aria-label="Filter photos by album">
+<button class="filter active" data-filter="All">Everything</button>
+<button class="filter" data-filter="Adventures">Little adventures</button>
+<button class="filter" data-filter="Together">Just us</button>
+<button class="filter" data-filter="Celebrations">Celebrations</button>
+<button class="filter" data-filter="Everyday">Everyday magic</button>
+</div>
+<div class="photo-grid" id="photoGrid"></div>
+</section>
+</div>
+</main>
+</div>
+
+<div class="modal" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-content">
+<button class="close-modal" id="closeModal" aria-label="Close photo">×</button>
+<div class="modal-image"><img id="modalImage" alt=""></div>
+<div class="modal-info"><div class="eyebrow" id="modalAlbum">A family moment</div><h2 id="modalTitle"></h2><p id="modalDate"></p><p>A little moment we'll always want to remember.</p></div>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const photos = [
+{ title: "Sunday kind of love", date: "May 18, 2024", album: "Together", image: "photo-1511895426328-dc8714191300", position: "center 42%" },
+{ title: "Our little explorer", date: "May 12, 2024", album: "Adventures", image: "photo-1478131143081-80f7f84ca84d", position: "center 48%" },
+{ title: "Birthday wishes", date: "Apr 30, 2024", album: "Celebrations", image: "photo-1513151233558-d860c5398176", position: "center 52%" },
+{ title: "The best kind of mess", date: "Apr 21, 2024", album: "Everyday", image: "photo-1503454537195-1dcabb73ffb9", position: "center 42%" },
+{ title: "A day by the water", date: "Apr 14, 2024", album: "Adventures", image: "photo-1500530855697-b586d89ba3ee", position: "center 58%" },
+{ title: "Sunday with grandma", date: "Apr 07, 2024", album: "Together", image: "photo-1511632765486-a01980e01a18", position: "center 42%" },
+{ title: "Little hands, big dreams", date: "Mar 29, 2024", album: "Everyday", image: "photo-1471286174890-9c112ffca5b4", position: "center 46%" },
+{ title: "Cake for breakfast", date: "Mar 21, 2024", album: "Celebrations", image: "photo-1464349095431-e9a21285b5f3", position: "center 52%" },
+{ title: "Our favorite trail", date: "Mar 09, 2024", album: "Adventures", image: "photo-1472396961693-142e6e269027", position: "center 45%" },
+{ title: "Cuddles & cartoons", date: "Feb 24, 2024", album: "Together", image: "photo-1511988617509-a57c8a288659", position: "center 40%" },
+{ title: "Making something", date: "Feb 11, 2024", album: "Everyday", image: "photo-1502086223501-7ea6ecd79368", position: "center 48%" },
+{ title: "The whole crew", date: "Jan 01, 2024", album: "Celebrations", image: "photo-1511795409834-ef04bbd61622", position: "center 45%" }
+].map((photo, index) => ({ ...photo, src: `https://images.unsplash.com/${photo.image}?auto=format&fit=crop&w=800&q=80`, favorite: [0, 2, 5, 9].includes(index), added: false }));
+
+const grid = document.getElementById("photoGrid");
+const modal = document.getElementById("photoModal");
+const searchInput = document.getElementById("searchInput");
+const filters = document.querySelectorAll(".filter");
+let activeFilter = "All";
+let favoritesOnly = false;
+let recentOnly = false;
+let listView = false;
+
+function renderPhotos() {
+const query = searchInput.value.trim().toLowerCase();
+const visible = photos.filter(photo => {
+const matchesFilter = activeFilter === "All" || photo.album === activeFilter;
+const matchesSearch = `${photo.title} ${photo.album} ${photo.date}`.toLowerCase().includes(query);
+return matchesFilter && matchesSearch && (!favoritesOnly || photo.favorite) && (!recentOnly || photo.added);
+});
+grid.classList.toggle("list", listView);
+grid.innerHTML = visible.length ? visible.map((photo) => {
+const index = photos.indexOf(photo);
+return `<article class="photo-card" tabindex="0" role="button" aria-label="Open ${escapeHtml(photo.title)}" data-index="${index}">
+<div class="photo-image"><img src="${photo.src}" alt="${escapeHtml(photo.title)}" loading="lazy" style="object-position:${photo.position}">
+<div class="photo-overlay"><span>${escapeHtml(photo.album)}</span><button class="heart" data-heart="${index}" aria-label="${photo.favorite ? "Remove from" : "Add to"} favorites">${photo.favorite ? "♥" : "♡"}</button></div>
+</div><div class="photo-meta"><span class="photo-title">${escapeHtml(photo.title)}</span><span class="photo-date">${escapeHtml(photo.date)}</span></div>
+</article>`;
+}).join("") : '<div class="empty-state">No moments found here yet. Try another album or search.</div>';
+document.getElementById("visibleCount").textContent = visible.length;
+document.getElementById("totalCount").textContent = photos.length;
+}
+
+function escapeHtml(value) {
+return value.replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+}
+
+function setFilter(filter) {
+activeFilter = filter;
+favoritesOnly = false;
+recentOnly = false;
+document.querySelectorAll(".nav button").forEach(button => button.classList.toggle("active", button.dataset.page === "all"));
+filters.forEach(button => button.classList.toggle("active", button.dataset.filter === filter));
+document.getElementById("gridTitle").firstChild.textContent = filter === "All" ? "All our moments " : `${filter === "Together" ? "Just us" : filter === "Adventures" ? "Little adventures" : filter === "Celebrations" ? "Celebrations" : "Everyday magic"} `;
+renderPhotos();
+}
+
+function openPhoto(photo) {
+document.getElementById("modalImage").src = photo.src.replace("w=800", "w=1400");
+document.getElementById("modalImage").alt = photo.title;
+document.getElementById("modalTitle").textContent = photo.title;
+document.getElementById("modalDate").textContent = photo.date;
+document.getElementById("modalAlbum").textContent = photo.album;
+modal.classList.add("open");
+document.getElementById("closeModal").focus();
+}
+
+function showToast(message) {
+const toast = document.getElementById("toast");
+toast.textContent = message;
+toast.classList.add("show");
+clearTimeout(showToast.timeout);
+showToast.timeout = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+filters.forEach(button => button.addEventListener("click", () => setFilter(button.dataset.filter)));
+document.querySelectorAll(".album-link").forEach(button => button.addEventListener("click", () => setFilter(button.dataset.filter)));
+document.querySelectorAll(".nav button").forEach(button => button.addEventListener("click", () => {
+const page = button.dataset.page;
+document.querySelectorAll(".nav button").forEach(item => item.classList.toggle("active", item === button));
+activeFilter = "All";
+favoritesOnly = page === "favorites";
+recentOnly = page === "recent";
+filters.forEach(item => item.classList.toggle("active", item.dataset.filter === "All"));
+document.getElementById("gridTitle").firstChild.textContent = page === "favorites" ? "Favorite moments " : page === "recent" ? "Recently added " : "All our moments ";
+renderPhotos();
+}));
+searchInput.addEventListener("input", renderPhotos);
+grid.addEventListener("click", event => {
+const heart = event.target.closest("[data-heart]");
+if (heart) {
+event.stopPropagation();
+const photo = photos[Number(heart.dataset.heart)];
+photo.favorite = !photo.favorite;
+renderPhotos();
+return;
+}
+const card = event.target.closest(".photo-card");
+if (card) openPhoto(photos[Number(card.dataset.index)]);
+});
+grid.addEventListener("keydown", event => {
+if ((event.key === "Enter" || event.key === " ") && event.target.matches(".photo-card")) {
+event.preventDefault();
+openPhoto(photos[Number(event.target.dataset.index)]);
+}
+});
+document.getElementById("uploadButton").addEventListener("click", () => document.getElementById("fileInput").click());
+document.getElementById("fileInput").addEventListener("change", event => {
+[...event.target.files].forEach(file => {
+if (!file.type.startsWith("image/")) return;
+const src = URL.createObjectURL(file);
+photos.unshift({ title: file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "), date: "Just now", album: "Everyday", src, position: "center", favorite: false, added: true });
+});
+activeFilter = "All";
+recentOnly = false;
+favoritesOnly = false;
+filters.forEach(item => item.classList.toggle("active", item.dataset.filter === "All"));
+renderPhotos();
+if (event.target.files.length) showToast(`${event.target.files.length} photo${event.target.files.length === 1 ? "" : "s"} added to your album`);
+event.target.value = "";
+});
+document.getElementById("viewButton").addEventListener("click", event => {
+listView = !listView;
+event.currentTarget.setAttribute("aria-label", listView ? "Switch to grid view" : "Switch to list view");
+renderPhotos();
+});
+document.getElementById("inviteButton").addEventListener("click", () => {
+if (navigator.clipboard && window.isSecureContext) {
+navigator.clipboard.writeText(window.location.href).then(() => showToast("Album link copied — send it to your family!")).catch(() => showToast("Share this page link with your family!"));
+} else showToast("Share this page link with your family!");
+});
+document.getElementById("featuredButton").addEventListener("click", () => openPhoto(photos[0]));
+document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", event => { if (event.target === modal) modal.classList.remove("open"); });
+document.addEventListener("keydown", event => { if (event.key === "Escape") modal.classList.remove("open"); });
+renderPhotos();
+</script>
+</body>
+</html>
